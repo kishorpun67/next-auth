@@ -1,6 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 
-export async function GET(req: NextResponse) {
+export async function GET(req: NextRequest) {
     try{
         const response = NextResponse.json(
             {
@@ -10,7 +10,7 @@ export async function GET(req: NextResponse) {
         )
         response.cookies.set("token","", {httpOnly:true, expires:new Date(0)})
         return response;
-    } catch (error) {
+    } catch (error : any) {
         return NextResponse.json({error: error.message}, {status:400})
     }
 }
